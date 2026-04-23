@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priti Jain — Content Strategist & Brand Writer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --bg2: #edeae3;
+    --ink: #1c1917;
+    --ink2: #44403c;
+    --ink3: #78716c;
+    --accent: #c2410c;
+    --accent2: #ea580c;
+    --accent-light: #fff7ed;
+    --white: #ffffff;
+    --border: rgba(28,25,23,0.1);
+    --border2: rgba(28,25,23,0.06);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── Custom Cursor ── */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.15s ease-out, width 0.25s, height 0.25s, border-color 0.2s;
+    opacity: 0.6;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(247,244,239,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border2);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem; font-style: italic;
+    color: var(--ink); text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--ink3); text-decoration: none; font-weight: 400;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -2px; left: 0;
+    width: 0; height: 1px; background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    padding: 8px 18px;
+    background: var(--accent); color: #fff;
+    text-decoration: none; font-weight: 500;
+    transition: background 0.2s, transform 0.1s;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  /* ── Hero ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Fraunces', serif;
+    font-size: 28vw; font-weight: 700; font-style: italic;
+    color: rgba(28,25,23,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -3px;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 3rem;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--accent); font-weight: 500;
+    margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: ''; width: 24px; height: 1px; background: var(--accent);
+  }
+
+  .hero-h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.0;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    letter-spacing: -2px;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero-h1 em { font-style: italic; color: var(--accent); font-weight: 700; }
+
+  .hero-desc {
+    font-size: 16px; line-height: 1.8; color: var(--ink2);
+    max-width: 420px; font-weight: 300;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+    opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+  }
+  .btn-primary {
+    padding: 14px 28px;
+    background: var(--ink); color: var(--bg);
+    text-decoration: none; font-size: 13px;
+    letter-spacing: 1px; text-transform: uppercase; font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+    border-radius: 2px;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-ghost {
+    padding: 14px 28px;
+    border: 1px solid var(--border);
+    color: var(--ink2); text-decoration: none;
+    font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 400; transition: border-color 0.2s, color 0.2s;
+    border-radius: 2px;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-right {
+    background: var(--white);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem;
+    border-left: 1px solid var(--border2);
+    position: relative;
+    opacity: 0; animation: fadeIn 0.8s 0.4s forwards;
+  }
+
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: var(--border2);
+    border: 1px solid var(--border2);
+    margin-bottom: 3rem;
+  }
+  .stat-cell {
+    background: var(--white); padding: 2rem 1.5rem;
+    position: relative; overflow: hidden;
+  }
+  .stat-cell::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent); transform: scaleX(0);
+    transition: transform 0.3s; transform-origin: left;
+  }
+  .stat-cell:hover::before { transform: scaleX(1); }
+  .stat-n {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem; font-weight: 700; color: var(--ink);
+    line-height: 1; display: block;
+  }
+  .stat-n span { color: var(--accent); }
+  .stat-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); margin-top: 4px; display: block; }
+
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    padding: 6px 12px; border: 1px solid var(--border);
+    color: var(--ink2); background: transparent;
+    border-radius: 2px; font-weight: 400;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .chip.filled { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* ── Section base ── */
+  section { padding: 7rem 3rem; }
+  .sec-label {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 1rem;
+  }
+  .sec-label::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
+  .sec-h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; color: var(--ink);
+    letter-spacing: -1.5px; line-height: 1.1;
+    margin-bottom: 4rem;
+  }
+  .sec-h2 em { font-style: italic; color: var(--accent); }
+
+  /* ── About ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--bg); padding: 3rem;
+    position: relative;
+  }
+  .about-card::before {
+    content: '"'; font-family: 'Fraunces', serif;
+    font-size: 8rem; color: var(--accent); opacity: 0.15;
+    position: absolute; top: -1rem; left: 1.5rem;
+    line-height: 1;
+  }
+  .about-quote {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem; font-style: italic; font-weight: 300;
+    color: var(--ink); line-height: 1.5;
+    position: relative; z-index: 1;
+  }
+  .about-accent-box {
+    background: var(--accent); color: #fff;
+    padding: 1.5rem; margin-top: 1px;
+    font-size: 12px; letter-spacing: 0.5px; line-height: 1.6;
+  }
+  .about-text p {
+    font-size: 16px; line-height: 1.85; color: var(--ink2);
+    font-weight: 300; margin-bottom: 1.5rem;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text strong { color: var(--ink); font-weight: 500; }
+
+  /* ── Experience ── */
+  #experience { background: var(--bg); }
+  .exp-layout { display: grid; grid-template-columns: 280px 1fr; gap: 4rem; }
+  .exp-nav { position: sticky; top: 120px; align-self: start; }
+  .exp-nav-item {
+    display: block; padding: 1rem 0;
+    border-bottom: 1px solid var(--border2);
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none;
+  }
+  .exp-nav-company {
+    font-size: 13px; font-weight: 500; color: var(--ink2);
+    transition: color 0.2s; display: block;
+  }
+  .exp-nav-period { font-size: 11px; color: var(--ink3); display: block; margin-top: 2px; }
+  .exp-nav-item:hover .exp-nav-company,
+  .exp-nav-item.active .exp-nav-company { color: var(--accent); }
+  .exp-nav-item.active { border-left: 2px solid var(--accent); padding-left: 1rem; }
+
+  .exp-entries { display: flex; flex-direction: column; gap: 3.5rem; }
+  .exp-entry {
+    padding: 2.5rem; background: var(--white);
+    border-left: 3px solid var(--border2);
+    transition: border-color 0.2s;
+  }
+  .exp-entry:hover { border-left-color: var(--accent); }
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+  .exp-role {
+    font-family: 'Fraunces', serif;
+    font-size: 1.35rem; font-weight: 400; color: var(--ink);
+    letter-spacing: -0.5px;
+  }
+  .exp-period {
+    font-size: 11px; letter-spacing: 1px; color: var(--accent);
+    text-transform: uppercase; white-space: nowrap;
+    background: var(--accent-light); padding: 4px 10px; border-radius: 2px;
+  }
+  .exp-company { font-size: 13px; color: var(--accent); font-weight: 500; letter-spacing: 0.5px; margin-bottom: 1.2rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .exp-bullets li {
+    font-size: 14.5px; color: var(--ink2); line-height: 1.65;
+    padding-left: 1.2rem; position: relative; font-weight: 300;
+  }
+  .exp-bullets li::before {
+    content: ''; position: absolute; left: 0; top: 11px;
+    width: 5px; height: 1px; background: var(--accent);
+  }
+
+  /* ── Portfolio ── */
+  #portfolio { background: var(--ink); }
+  #portfolio .sec-label { color: var(--accent2); }
+  #portfolio .sec-label::before { background: var(--accent2); }
+  #portfolio .sec-h2 { color: var(--bg); }
+  #portfolio .sec-h2 em { color: var(--accent2); }
+
+  .port-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .port-card {
+    background: var(--ink);
+    padding: 2rem;
+    text-decoration: none;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+  }
+  .port-card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent2); transform: scaleX(0);
+    transform-origin: left; transition: transform 0.3s;
+  }
+  .port-card:hover { background: #232020; }
+  .port-card:hover::before { transform: scaleX(1); }
+  .port-arrow {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-size: 1.1rem; color: rgba(255,255,255,0.15);
+    transition: color 0.2s, transform 0.2s;
+  }
+  .port-card:hover .port-arrow { color: var(--accent2); transform: translate(2px,-2px); }
+  .port-cat {
+    font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 1rem; display: block; font-weight: 500;
+  }
+  .port-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem; color: rgba(247,244,239,0.9);
+    line-height: 1.35; margin-bottom: 0.8rem; font-weight: 400;
+  }
+  .port-desc { font-size: 13px; color: rgba(247,244,239,0.4); line-height: 1.6; font-weight: 300; }
+
+  /* ── Skills ── */
+  #skills { background: var(--bg2); }
+  .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .skills-list { display: flex; flex-direction: column; gap: 1px; }
+  .skill-row {
+    display: flex; align-items: center; gap: 1.5rem;
+    padding: 1.25rem 0; border-bottom: 1px solid var(--border2);
+  }
+  .skill-name { font-size: 15px; color: var(--ink); font-weight: 400; flex: 1; }
+  .skill-bar-wrap { width: 140px; height: 2px; background: var(--border); }
+  .skill-bar { height: 2px; background: var(--accent); }
+  .skill-pct { font-size: 11px; color: var(--ink3); width: 30px; text-align: right; }
+
+  .skills-aside { display: flex; flex-direction: column; gap: 2rem; }
+  .aside-block { background: var(--white); padding: 2rem; border-top: 2px solid var(--accent); }
+  .aside-title { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .aside-content { font-size: 14.5px; color: var(--ink2); line-height: 1.7; font-weight: 300; }
+  .lang-row { display: flex; gap: 1.5rem; margin-top: 0.5rem; }
+  .lang-pill {
+    padding: 6px 14px; border: 1px solid var(--border);
+    font-size: 12px; color: var(--ink2); border-radius: 2px;
+  }
+
+  /* ── Education ── */
+  #education { background: var(--white); }
+  .edu-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border2); border: 1px solid var(--border2); }
+  .edu-cell {
+    background: var(--white); padding: 2.5rem 2rem;
+    position: relative; overflow: hidden;
+  }
+  .edu-cell::after {
+    content: attr(data-year);
+    font-family: 'Fraunces', serif;
+    font-size: 5rem; font-weight: 700; font-style: italic;
+    color: rgba(28,25,23,0.04);
+    position: absolute; bottom: -0.5rem; right: 0.5rem;
+    line-height: 1; user-select: none; pointer-events: none;
+  }
+  .edu-status {
+    display: inline-block;
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-light);
+    padding: 3px 8px; border-radius: 2px; margin-bottom: 1rem;
+  }
+  .edu-deg {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem; color: var(--ink); font-weight: 400;
+    margin-bottom: 0.4rem; letter-spacing: -0.5px;
+  }
+  .edu-inst { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 0.3rem; }
+  .edu-year-text { font-size: 12px; color: var(--ink3); }
+
+  /* ── Contact ── */
+  #contact { background: var(--bg); }
+  .contact-wrap {
+    max-width: 680px; margin: 0 auto; text-align: center;
+  }
+  .contact-wrap .sec-label { justify-content: center; }
+  .contact-wrap .sec-label::before { display: none; }
+  .contact-wrap .sec-h2 { text-align: center; margin-bottom: 1.5rem; }
+  .contact-sub {
+    font-size: 16px; color: var(--ink3); line-height: 1.7;
+    font-weight: 300; margin-bottom: 3rem;
+  }
+  .contact-items {
+    display: flex; flex-direction: column; gap: 1px;
+    background: var(--border2); border: 1px solid var(--border2);
+    margin-bottom: 3rem;
+  }
+  .contact-item {
+    background: var(--white); padding: 1.4rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .ci-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); }
+  .ci-value { font-size: 15px; color: var(--ink); font-weight: 400; }
+  .ci-value a { color: var(--accent); text-decoration: none; }
+  .ci-value a:hover { text-decoration: underline; }
+
+  .cta-big {
+    display: inline-block; padding: 18px 48px;
+    background: var(--accent); color: #fff;
+    text-decoration: none; font-size: 13px;
+    letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500;
+    border-radius: 2px; transition: background 0.2s, transform 0.15s;
+  }
+  .cta-big:hover { background: var(--accent2); transform: translateY(-2px); }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--ink); padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem; font-style: italic; color: rgba(247,244,239,0.5);
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    color: rgba(247,244,239,0.3); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent2); }
+
+  /* ── Scroll reveal ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── Keyframes ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { border-left: none; border-top: 1px solid var(--border2); }
+    .about-grid, .exp-layout, .skills-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .exp-nav { position: static; }
+    .port-grid { grid-template-columns: 1fr 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Priti <span>Jain</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:priti.jain.1010200@gmail.com" class="nav-cta">Hire me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">Write</div>
+  <div class="hero-left">
+    <div class="hero-tag">Available for new opportunities</div>
+    <h1 class="hero-h1">
+      Crafting words<br>that <em>move</em><br>brands forward
+    </h1>
+    <p class="hero-desc">
+      Technical content writer and brand strategist with 3+ years turning complex ideas into compelling stories — across SaaS, edtech, hospitality, fashion, and beyond.
+    </p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary">View my work</a>
+      <a href="#contact" class="btn-ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-cell">
+        <span class="stat-n">3<span>+</span></span>
+        <span class="stat-label">Years experience</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-n">4</span>
+        <span class="stat-label">Companies</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-n">6<span>+</span></span>
+        <span class="stat-label">Industries</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-n">∞</span>
+        <span class="stat-label">Stories told</span>
+      </div>
+    </div>
+    <div class="hero-chips">
+      <span class="chip filled">SEO Content</span>
+      <span class="chip filled">Brand Strategy</span>
+      <span class="chip">Technical Writing</span>
+      <span class="chip">Pitch Decks</span>
+      <span class="chip">SaaS &amp; IT</span>
+      <span class="chip">Copywriting</span>
+      <span class="chip">Content Calendars</span>
+      <span class="chip">Team Leadership</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">Who I am</div>
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <p class="about-quote">Great content doesn't just inform — it converts, connects, and builds brands that last.</p>
+      </div>
+      <div class="about-accent-box">
+        Currently — Technical Content Writer & Brand Strategist at Zentek Infosoft Pvt. Ltd., Jaipur
+      </div>
+    </div>
+    <div class="about-text reveal reveal-delay-2">
+      <h2 class="sec-h2">Words are my <em>superpower</em></h2>
+      <p>I'm Priti Jain — a results-driven content strategist based in Jaipur with a knack for making <strong>complex ideas readable and bland brands compelling.</strong> From gemstone jewellery to SaaS platforms, I've written across industries that most writers never touch.</p>
+      <p>My background in MBA and a <strong>currently pursuing Ph.D</strong> means I bring analytical rigour to creative work. I research obsessively, write with purpose, and edit until every sentence earns its place.</p>
+      <p>Right now, I'm leading content strategy at Zentek Infosoft — building brand narratives across IT staffing and SaaS verticals, building pitch decks that open doors, and content calendars that drive consistent growth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">Career timeline</div>
+  <h2 class="sec-h2">Where I've <em>worked</em></h2>
+  <div class="exp-layout">
+    <div class="exp-nav">
+      <a href="#exp-zentek" class="exp-nav-item active">
+        <span class="exp-nav-company">Zentek Infosoft</span>
+        <span class="exp-nav-period">Feb 2025 – Present</span>
+      </a>
+      <a href="#exp-otoo" class="exp-nav-item">
+        <span class="exp-nav-company">OTOO Learning</span>
+        <span class="exp-nav-period">May 2023 – Feb 2025</span>
+      </a>
+      <a href="#exp-isol" class="exp-nav-item">
+        <span class="exp-nav-company">I Solutions Pvt. Ltd.</span>
+        <span class="exp-nav-period">Dec 2022 – May 2023</span>
+      </a>
+      <a href="#exp-ran" class="exp-nav-item">
+        <span class="exp-nav-company">Rananjay Exports</span>
+        <span class="exp-nav-period">Dec 2021 – Dec 2022</span>
+      </a>
+    </div>
+    <div class="exp-entries">
+      <div class="exp-entry reveal" id="exp-zentek">
+        <div class="exp-top">
+          <h3 class="exp-role">Technical Content Writer & Brand Strategist</h3>
+          <span class="exp-period">Feb 2025 – Present</span>
+        </div>
+        <div class="exp-company">Zentek Infosoft Pvt. Ltd.</div>
+        <ul class="exp-bullets">
+          <li>Spearhead content creation for brand campaigns, social media and corporate communications across IT staffing and SaaS verticals</li>
+          <li>Develop engaging client stories, pitch decks and marketing collaterals that drive visibility and conversions</li>
+          <li>Plan and execute monthly content calendars to boost brand engagement and lead generation</li>
+        </ul>
+      </div>
+      <div class="exp-entry reveal reveal-delay-1" id="exp-otoo">
+        <div class="exp-top">
+          <h3 class="exp-role">Content Writer & Support Specialist</h3>
+          <span class="exp-period">May 2023 – Feb 2025</span>
+        </div>
+        <div class="exp-company">OTOO Learning Pvt. Ltd.</div>
+        <ul class="exp-bullets">
+          <li>Developed unique, SEO-aligned content for the company website in line with goals and objectives</li>
+          <li>Led, mentored and managed customer support concerns, guiding the team and fostering a collaborative, results-driven environment</li>
+          <li>Monitored brand consistency across social media and web platforms</li>
+        </ul>
+      </div>
+      <div class="exp-entry reveal reveal-delay-2" id="exp-isol">
+        <div class="exp-top">
+          <h3 class="exp-role">Content Writer</h3>
+          <span class="exp-period">Dec 2022 – May 2023</span>
+        </div>
+        <div class="exp-company">I Solutions Pvt. Ltd.</div>
+        <ul class="exp-bullets">
+          <li>Created high-quality content for various industries including fashion, e-commerce, technology, furniture and electronics</li>
+          <li>Edited and proofread content to ensure accuracy, clarity and effectiveness</li>
+          <li>Boosted client brand recognition through research on industry trends and emerging news</li>
+        </ul>
+      </div>
+      <div class="exp-entry reveal reveal-delay-3" id="exp-ran">
+        <div class="exp-top">
+          <h3 class="exp-role">Content Writer</h3>
+          <span class="exp-period">Dec 2021 – Dec 2022</span>
+        </div>
+        <div class="exp-company">Rananjay Exports</div>
+        <ul class="exp-bullets">
+          <li>Created compelling product descriptions and blogs for a gemstone jewellery manufacturing company</li>
+          <li>Conducted research on gemstones and jewellery trends to ensure accuracy and content effectiveness</li>
+          <li>Produced monthly emailer content, banner texts and online marketing campaigns</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="sec-label">Published work</div>
+  <h2 class="sec-h2">Selected <em>writing</em></h2>
+  <div class="port-grid">
+    <a class="port-card reveal" href="https://www.makcorps.com/blog/hotel-rate-shopper-tools/" target="_blank">
+      <span class="port-arrow">↗</span>
+      <span class="port-cat">Hospitality · API · Ghostwriting</span>
+      <div class="port-title">Hotel Rate Shopper Tools</div>
+      <p class="port-desc">Technical deep-dive on rate shopping APIs for the hospitality industry — Makcorps.</p>
+    </a>
+    <a class="port-card reveal reveal-delay-1" href="https://www.makcorps.com/blog/dynamic-pricing-softwares-for-hotels/" target="_blank">
+      <span class="port-arrow">↗</span>
+      <span class="port-cat">Hospitality · SaaS</span>
+      <div class="port-title">Dynamic Pricing Software for Hotels</div>
+      <p class="port-desc">Comprehensive guide on pricing intelligence tools for modern hoteliers.</p>
+    </a>
+    <a class="port-card reveal reveal-delay-2" href="https://www.makcorps.com/blog/rate-disparity-in-hotels/" target="_blank">
+      <span class="port-arrow">↗</span>
+      <span class="port-cat">Hospitality · Analysis</span>
+      <div class="port-title">Rate Disparity in Hotels</div>
+      <p class="port-desc">Technical explainer on pricing inconsistencies across booking channels.</p>
+    </a>
+    <a class="port-card reveal" href="https://www.shopaccino.com/" target="_blank">
+      <span class="port-arrow">↗</span>
+      <span class="port-cat">IT · Website Copy</span>
+      <div class="port-title">Website Content — Shopaccino</div>
+      <p class="port-desc">Full website content strategy and copy for a SaaS e-commerce platform.</p>
+    </a>
+    <a class="port-card reveal reveal-delay-1" href="https://www.otootuitions.com/blog/10-great-reasons-to-hire-a-home-tutor" target="_blank">
+      <span class="port-arrow">↗</span>
+      <span class="port-cat">Education · Blog</span>
+      <div class="port-title">10 Reasons to Hire a Home Tutor</div>
+      <p class="port-desc">SEO-optimised education blog for a leading tutoring brand in India.</p>
+    </a>
+    <a class="port-card reveal reveal-delay-2" href="https://www.iamstore.in/blog/celebrities-and-famous-saree-draper-dolly-jain-r-the-unbreakable-bond" target="_blank">
+      <span class="port-arrow">↗</span>
+      <span class="port-cat">Fashion · Lifestyle</span>
+      <div class="port-title">Celebrity Draper Dolly Jain — The Story</div>
+      <p class="port-desc">Lifestyle storytelling for a premium ethnic fashion brand.</p>
+    </a>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">Capabilities</div>
+  <h2 class="sec-h2">What I <em>bring</em></h2>
+  <div class="skills-layout">
+    <div class="skills-list reveal">
+      <div class="skill-row">
+        <span class="skill-name">SEO Content Strategy</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div>
+        <span class="skill-pct">95%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Technical Writing</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div>
+        <span class="skill-pct">90%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Brand Copywriting</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div>
+        <span class="skill-pct">92%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Content Calendars</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+        <span class="skill-pct">88%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Research & Analysis</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:93%"></div></div>
+        <span class="skill-pct">93%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Team Leadership</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div>
+        <span class="skill-pct">82%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Project Management</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+        <span class="skill-pct">85%</span>
+      </div>
+    </div>
+    <div class="skills-aside reveal reveal-delay-2">
+      <div class="aside-block">
+        <div class="aside-title">Industries covered</div>
+        <div class="aside-content">
+          SaaS & IT · Education (EdTech) · Hospitality & Travel · Fashion & Lifestyle · Gemstone Jewellery · E-commerce · Furniture & Electronics
+        </div>
+      </div>
+      <div class="aside-block">
+        <div class="aside-title">Content formats</div>
+        <div class="aside-content">
+          Long-form blogs · Website copy · Pitch decks · Email campaigns · Product descriptions · Social media · Press releases · Brand guides
+        </div>
+      </div>
+      <div class="aside-block">
+        <div class="aside-title">Languages</div>
+        <div class="lang-row">
+          <span class="lang-pill">English — Fluent</span>
+          <span class="lang-pill">Hindi — Fluent</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-label">Academic background</div>
+  <h2 class="sec-h2">Education &amp; <em>credentials</em></h2>
+  <div class="edu-grid reveal">
+    <div class="edu-cell" data-year="PhD">
+      <span class="edu-status">Currently Pursuing</span>
+      <div class="edu-deg">Doctor of Philosophy</div>
+      <div class="edu-inst">Research Scholar</div>
+      <div class="edu-year-text">2022 – Present</div>
+    </div>
+    <div class="edu-cell" data-year="MBA">
+      <span class="edu-status">Completed</span>
+      <div class="edu-deg">Master of Business Administration</div>
+      <div class="edu-inst">RTU University</div>
+      <div class="edu-year-text">2020 – 2022</div>
+    </div>
+    <div class="edu-cell" data-year="BA">
+      <span class="edu-status">Completed</span>
+      <div class="edu-deg">Bachelor of Arts</div>
+      <div class="edu-inst">Rajasthan University</div>
+      <div class="edu-year-text">2017 – 2020</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="sec-label">Get in touch</div>
+    <h2 class="sec-h2">Let's create something <em>remarkable</em></h2>
+    <p class="contact-sub reveal">Whether you need a content strategy built from scratch, a brand voice that stands out, or a single blog that ranks — I'd love to hear about your project.</p>
+    <div class="contact-items reveal reveal-delay-1">
+      <div class="contact-item">
+        <span class="ci-label">Email</span>
+        <span class="ci-value"><a href="mailto:priti.jain.1010200@gmail.com">priti.jain.1010200@gmail.com</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="ci-label">Phone</span>
+        <span class="ci-value">+91 9358895975</span>
+      </div>
+      <div class="contact-item">
+        <span class="ci-label">Location</span>
+        <span class="ci-value">Jaipur, Rajasthan, India</span>
+      </div>
+      <div class="contact-item">
+        <span class="ci-label">Availability</span>
+        <span class="ci-value" style="color: var(--accent);">Open to full-time & freelance</span>
+      </div>
+    </div>
+    <a href="mailto:priti.jain.1010200@gmail.com" class="cta-big reveal reveal-delay-2">Send me a message</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Priti Jain · 2025</span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#portfolio">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2)'; ring.style.transform = 'translate(-50%,-50%) scale(1.5)'; });
+  el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.transform = 'translate(-50%,-50%) scale(1)'; });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const navItems = document.querySelectorAll('.exp-nav-item');
+navItems.forEach(item => {
+  item.addEventListener('click', () => { navItems.forEach(i => i.classList.remove('active')); item.classList.add('active'); });
+});
+</script>
+</body>
+</html>
